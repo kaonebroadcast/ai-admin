@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Setup Directory') {
+            steps {
+                sh 'mkdir -p /root/docker-project/pradesh24-web'
+            }
+        }
+
+        stage('Pull latest code') {
+            steps {
+                dir('/root/docker-project/pradesh24-web') {
+                    git branch: 'master',
+                        credentialsId: 'github-cred',
+                        url: 'https://github.com/kaonebroadcast/pradesh24-web.git'
+                    sh 'git log --oneline -1'
+                }
+            }
+        }
+
+        stage('Docker Compose Up') {
+            steps {
+                dir('/root/docker-project/pradesh24-web/admin') {
+                    sh 'docker compose build --no-cache'
+                    sh 'docker compose up -d'
+                }
+            }
+        }
+    }
+}
