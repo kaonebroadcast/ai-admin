@@ -6,6 +6,7 @@ const allowedOrigins = [
   'http://localhost:3000',
   'https://ai-news-kappa-seven.vercel.app',
   'https://pradesh-admin.vercel.app',
+  'https://ai-admin-roan.vercel.app',
   process.env.PAYLOAD_PUBLIC_SITE_URL,
 ].filter(Boolean) as string[];
 
